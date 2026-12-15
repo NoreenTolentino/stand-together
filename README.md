@@ -2,7 +2,7 @@
 
 An anti-racism reporting and support system built with HTML, CSS, and JavaScript. People can report incidents (anonymously if they choose), staff can follow each case through to closure, and the community can find support resources and events.
 
-**Live preview:** https://your-username.github.io/stand-together/
+**Live Site:** https://noreentolentino.github.io/stand-together/
 
 ## Features
 
@@ -20,18 +20,6 @@ An anti-racism reporting and support system built with HTML, CSS, and JavaScript
 
 Open `index.html` in a browser.
 
-## Project structure
-
-```
-stand-together/
-├── index.html
-├── README.md
-├── css/style.css
-└── js/
-    ├── app.js
-    ├── render.js
-    └── store.js
-```
 
 ## Note
 
