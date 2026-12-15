@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stand Together</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="login" class="login">
+    <div class="login-hero">
+      <h2>Everyone deserves to be treated with dignity.</h2>
+      <p>Report incidents, support those affected, and take action together.</p>
+    </div>
+    <form id="loginForm" class="login-box">
+      <span class="mark" aria-hidden="true"></span>
+      <h1>Stand Together</h1>
+      <p>Anti-racism reporting and support system.</p>
+      <label>Username<input id="user" value="admin" autocomplete="username" required></label>
+      <label>Password<input id="pass" type="password" value="admin123" autocomplete="current-password" required></label>
+      <p id="loginError" class="error" role="alert" hidden>Wrong username or password.</p>
+      <button class="btn primary">Log in</button>
+      <small>Demo account. The details are already filled in.</small>
+    </form>
+  </div>
+
+  <div id="app" hidden>
+    <aside class="sidebar">
+      <div class="brand"><span class="mark" aria-hidden="true"></span><strong>Stand Together</strong></div>
+      <nav id="nav" aria-label="Main">
+        <a href="#dashboard">Dashboard</a>
+        <a href="#report">Report an incident</a>
+        <a href="#cases">Cases</a>
+        <a href="#resources">Support resources</a>
+        <a href="#events">Events</a>
+        <a href="#learn">Learn</a>
+      </nav>
+      <button id="logout" class="side-btn" type="button">Log out</button>
+    </aside>
+
+    <main>
+      <section class="page" data-page="dashboard" hidden>
+        <header class="page-head"><div><h1>Dashboard</h1><p>An overview of reports and community activity.</p></div></header>
+        <div class="kpis">
+          <article class="kpi"><span>Total reports</span><strong id="kTotal"></strong></article>
+          <article class="kpi"><span>Open cases</span><strong id="kOpen"></strong></article>
+          <article class="kpi"><span>Closed cases</span><strong id="kClosed"></strong></article>
+          <article class="kpi"><span>Upcoming events</span><strong id="kEvents"></strong></article>
+        </div>
+        <div class="grid">
+          <article class="card"><h2>Reports by category</h2><div id="categoryBars"></div></article>
+          <article class="card"><h2>Latest reports</h2><ul id="latest" class="list"></ul></article>
+        </div>
+      </section>
+
+      <section class="page" data-page="report" hidden>
+        <header class="page-head"><div><h1>Report an incident</h1><p>Share what happened. You can stay anonymous.</p></div></header>
+        <form id="reportForm" class="card form">
+          <label>Type of incident<select id="rCategory" required></select></label>
+          <label>Date it happened<input id="rDate" type="date" required></label>
+          <label>Where did it happen?<input id="rLocation" required maxlength="80"></label>
+          <label class="wide">What happened?<textarea id="rDescription" rows="5" required maxlength="1000"></textarea></label>
+          <label class="check wide"><input id="rAnonymous" type="checkbox" checked> Report anonymously</label>
+          <label>Your name<input id="rName" maxlength="60" disabled></label>
+          <label>Contact (optional)<input id="rContact" maxlength="80" disabled></label>
+          <button class="btn primary wide">Submit report</button>
+        </form>
+        <div id="reportDone" class="card done" role="status" hidden></div>
+      </section>
+
+      <section class="page" data-page="cases" hidden>
+        <header class="page-head"><div><h1>Cases</h1><p>Review reports and update their progress.</p></div></header>
+        <div id="statusFilter" class="chips"></div>
+        <div id="casesTable"></div>
+      </section>
+
+      <section class="page" data-page="resources" hidden>
+        <header class="page-head">
+          <div><h1>Support resources</h1><p>Where people can find help.</p></div>
+          <button class="btn primary" data-act="add" data-id="resources:">Add resource</button>
+        </header>
+        <div id="resourceCards" class="grid"></div>
+      </section>
+
+      <section class="page" data-page="events" hidden>
+        <header class="page-head">
+          <div><h1>Events</h1><p>Workshops, talks, and community gatherings.</p></div>
+          <button class="btn primary" data-act="add" data-id="events:">Add event</button>
+        </header>
+        <div id="eventList"></div>
+      </section>
+
+      <section class="page" data-page="learn" hidden>
+        <header class="page-head"><div><h1>Learn</h1><p>Short guides for everyday action.</p></div></header>
+        <div class="grid">
+          <article class="card">
+            <h2>What is racism?</h2>
+            <p>Racism is treating people unfairly because of their race, ethnicity, or skin color. It can be personal, like insults, or built into rules and habits that disadvantage some groups.</p>
+          </article>
+          <article class="card">
+            <h2>Be an active bystander</h2>
+            <ul class="plain">
+              <li><b>Distract</b> the person causing harm.</li>
+              <li><b>Delegate</b> by asking someone nearby or in authority to help.</li>
+              <li><b>Document</b> what happened, safely.</li>
+              <li><b>Delay</b> by checking in with the person afterward.</li>
+              <li><b>Direct</b> by speaking up, only if it is safe.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h2>Myth and fact</h2>
+            <p><b>Myth:</b> "Not noticing race means there is no racism."</p>
+            <p><b>Fact:</b> Ignoring racism does not stop it. Listening to people's experiences and acting on them does.</p>
+          </article>
+          <article class="card">
+            <h2>If you experience it</h2>
+            <p>Move to a safe place, write down what happened while you remember it, tell someone you trust, and submit a report here.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="dialog"></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="js/store.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
