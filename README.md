@@ -20,7 +20,6 @@ An anti-racism reporting and support system built with HTML, CSS, and JavaScript
 
 Open `index.html` in a browser.
 
-
 ## Note
 
 This is a demo. Data stays in your own browser. Before real use, add a backend, real accounts, and proper privacy protection for the people who report.
